@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>또사 무료 프롬프트 자료실 | 장바구니탐정또사</title>
+<meta name="description" content="스레드 운영, 쿠팡파트너스·커머스, 체험단·이벤트, 비서 자동화에 바로 쓰는 실전 프롬프트 12개. 복사하고 빈칸만 채워 AI 비서에게 붙여넣으세요.">
+<meta name="theme-color" content="#faf5ec">
+<meta property="og:type" content="website">
+<meta property="og:title" content="또사 무료 프롬프트 자료실">
+<meta property="og:description" content="바로 복사해서 쓰는 실전 프롬프트 12개 — 스레드 운영·커머스·체험단·비서 자동화.">
+<meta property="og:url" content="https://ugeniussss.github.io/ddosa-prompts/">
+<meta property="og:image" content="https://ugeniussss.github.io/ddosa-prompts/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ugeniussss.github.io/ddosa-prompts/assets/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c2622f'/%3E%3Ccircle cx='28' cy='28' r='11' fill='none' stroke='%23fff8ee' stroke-width='5'/%3E%3Cpath d='M37 37 L48 48' stroke='%23fff8ee' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#faf5ec;
+    --surface:#fffdf8;
+    --surface-2:#f3ead9;
+    --ink:#2b2622;
+    --muted:#6f6559;
+    --line:#e6d9c4;
+    --line-strong:#d6c5a9;
+    --accent:#c2622f;
+    --accent-ink:#a44f22;
+    --accent-soft:#f8e7d9;
+    --sage:#6f8a63;
+    --gold:#d9a441;
+    --shadow:0 1px 2px rgba(58,42,28,.05), 0 12px 32px -18px rgba(58,42,28,.28);
+    --shadow-lg:0 2px 6px rgba(58,42,28,.08), 0 30px 60px -30px rgba(58,42,28,.42);
+    --glow:rgba(226,196,150,.45);
+    --radius:18px;
+  }
+  [data-theme="dark"]{
+    --bg:#191512;
+    --surface:#231d19;
+    --surface-2:#2c2420;
+    --ink:#f4ebe0;
+    --muted:#b3a696;
+    --line:#3a2f28;
+    --line-strong:#4a3c32;
+    --accent:#e58d58;
+    --accent-ink:#f0a377;
+    --accent-soft:#3a2619;
+    --sage:#9dba8e;
+    --gold:#e0b45a;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 34px -20px rgba(0,0,0,.8);
+    --shadow-lg:0 2px 8px rgba(0,0,0,.5), 0 34px 70px -34px rgba(0,0,0,.9);
+    --glow:rgba(194,98,47,.18);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 520px at 88% -8%, var(--glow), transparent 70%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.65;
+    letter-spacing:-0.005em;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--surface);color:var(--ink);padding:10px 16px;border-radius:10px;border:1px solid var(--line);z-index:100}
+  .skip:focus{left:16px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:40;
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 84%, transparent);
+    backdrop-filter:blur(14px) saturate(1.1);
+    -webkit-backdrop-filter:blur(14px) saturate(1.1);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:20px;height:68px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-0.03em;font-size:1.02rem;white-space:nowrap}
+  .brand-mark{width:34px;height:34px;border-radius:11px;background:var(--accent);display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(194,98,47,.9);flex:none}
+  .brand-mark svg{width:20px;height:20px;display:block}
+  .brand-sub{display:block;font-size:.68rem;font-weight:600;color:var(--muted);letter-spacing:0;line-height:1.2;margin-top:1px}
+  .nav-links{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .nav-links a{
+    text-decoration:none;font-size:.9rem;font-weight:600;color:var(--muted);
+    padding:8px 12px;border-radius:9px;transition:color .15s ease,background .15s ease;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+  .theme-switch{
+    display:inline-flex;align-items:center;gap:2px;padding:3px;margin-left:8px;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+  }
+  .theme-switch button{
+    appearance:none;border:0;background:transparent;color:var(--muted);
+    width:34px;height:28px;border-radius:999px;display:grid;place-items:center;cursor:pointer;
+    transition:background .15s ease,color .15s ease;
+  }
+  .theme-switch button svg{width:16px;height:16px;display:block}
+  .theme-switch button:hover{color:var(--ink)}
+  .theme-switch button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(58,42,28,.14)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:60px 0 54px}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;
+    font-size:.78rem;font-weight:700;letter-spacing:.02em;color:var(--accent-ink);
+    background:var(--accent-soft);border:1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    padding:6px 12px;border-radius:999px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+  h1{
+    margin:0 0 18px;font-size:clamp(2.1rem,4.4vw,3.25rem);line-height:1.16;
+    letter-spacing:-0.045em;font-weight:850;
+  }
+  h1 .hl{
+    color:var(--accent-ink);white-space:nowrap;padding:0 4px;border-radius:3px;
+    background:linear-gradient(transparent 64%, var(--accent-soft) 64%);
+  }
+  .lede{margin:0 0 26px;max-width:47ch;font-size:1.03rem;color:var(--muted)}
+  .lede strong{color:var(--ink);font-weight:700}
+  .steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 28px;padding:0;list-style:none}
+  .steps li{
+    display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:650;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 7px;
+  }
+  .steps li .num{
+    width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);
+    display:grid;place-items:center;font-size:.72rem;font-weight:800;flex:none;
+  }
+  .steps .arrow{color:var(--line-strong);font-size:.9rem;padding:0 2px}
+  .share{display:flex;flex-wrap:wrap;gap:9px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    font:inherit;font-size:.875rem;font-weight:700;letter-spacing:-0.01em;
+    padding:10px 16px;border-radius:11px;border:1px solid transparent;
+    cursor:pointer;text-decoration:none;transition:transform .12s ease,background .15s ease,border-color .15s ease,box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn-primary{background:var(--accent);color:#fff9f2;box-shadow:0 8px 18px -12px rgba(194,98,47,.95)}
+  [data-theme="dark"] .btn-primary{color:#241a12}
+  .btn-primary:hover{background:var(--accent-ink)}
+  .btn-ghost{background:var(--surface);border-color:var(--line-strong);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .btn-soft{background:var(--surface-2);border-color:transparent;color:var(--ink)}
+  .btn-soft:hover{background:var(--accent-soft);color:var(--accent-ink)}
+  .btn-sm{padding:6px 11px;font-size:.8rem;border-radius:9px}
+  .hero-art{position:relative}
+  .hero-art img{
+    width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;
+    border:1px solid var(--line);box-shadow:var(--shadow-lg);
+  }
+  .hero-chip{
+    position:absolute;left:-10px;bottom:18px;display:inline-flex;align-items:center;gap:7px;
+    background:var(--surface);border:1px solid var(--line);color:var(--ink);
+    font-size:.8rem;font-weight:750;padding:8px 14px;border-radius:999px;box-shadow:var(--shadow);
+  }
+  .hero-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--sage)}
+
+  /* ---------- archive ---------- */
+  .archive{padding:50px 0 24px;border-top:1px solid var(--line);scroll-margin-top:80px}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+  h2{margin:0;font-size:1.6rem;letter-spacing:-0.035em;font-weight:820}
+  .count{margin:6px 0 0;font-size:.86rem;color:var(--muted)}
+  .search{position:relative;flex:1 1 300px;max-width:380px}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+  .search input{
+    width:100%;font:inherit;font-size:.92rem;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;
+    padding:11px 14px 11px 40px;transition:border-color .15s ease,box-shadow .15s ease;
+  }
+  .search input::placeholder{color:var(--muted);opacity:.85}
+  .search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+  .chip{
+    font:inherit;font-size:.85rem;font-weight:650;color:var(--muted);
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:8px 15px;cursor:pointer;transition:all .15s ease;
+  }
+  .chip:hover{color:var(--ink);border-color:var(--line-strong)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .chip .n{font-size:.74rem;opacity:.6;margin-left:3px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .card{
+    display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;cursor:pointer;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
+  .card-thumb{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
+  .card-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .card:hover .card-thumb img{transform:scale(1.035)}
+  .card-body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:9px}
+  .badge{
+    display:inline-block;font-size:.72rem;font-weight:750;letter-spacing:.01em;
+    padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);
+  }
+  .badge.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:650}
+  .card h3{margin:0 0 6px;font-size:1.04rem;line-height:1.4;letter-spacing:-0.025em;font-weight:780}
+  .card-sum{margin:0 0 16px;font-size:.875rem;color:var(--muted);line-height:1.6}
+  .card-actions{display:flex;gap:8px;margin-top:auto}
+  .card-actions .btn{flex:1}
+  .empty{
+    display:none;text-align:center;padding:64px 24px;border:1px dashed var(--line-strong);
+    border-radius:var(--radius);background:var(--surface);color:var(--muted);
+  }
+  .empty strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:6px}
+
+  /* ---------- tips / footer ---------- */
+  .tip{
+    margin:44px 0 0;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;
+  }
+  .tip h3{margin:0 0 6px;font-size:1rem;letter-spacing:-0.02em}
+  .tip p{margin:0;font-size:.88rem;color:var(--muted)}
+  .tip ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:.86rem;color:var(--muted)}
+  .tip li{display:flex;gap:8px}
+  .tip li::before{content:"·";color:var(--accent);font-weight:900}
+  .site-foot{margin-top:56px;border-top:1px solid var(--line);background:var(--surface);padding:44px 0 54px}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:start}
+  .site-foot h2{font-size:1.12rem;margin-bottom:8px}
+  .site-foot p{margin:0 0 16px;font-size:.88rem;color:var(--muted);max-width:44ch}
+  .foot-links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .foot-links a{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-size:.9rem;font-weight:650;
+    color:var(--ink);border-bottom:1px solid transparent;width:fit-content;padding-bottom:1px;
+  }
+  .foot-links a:hover{color:var(--accent-ink);border-bottom-color:currentColor}
+  .foot-links a svg{width:16px;height:16px;color:var(--muted)}
+  .foot-note{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* ---------- modal ---------- */
+  dialog#modal{
+    width:min(780px, calc(100% - 32px));max-height:88vh;padding:0;border:1px solid var(--line);
+    border-radius:22px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg);
+    overflow:hidden;
+  }
+  dialog#modal::backdrop{background:rgba(30,22,15,.55);backdrop-filter:blur(3px)}
+  .modal-in{padding:26px 28px 24px;max-height:88vh;overflow:auto;overscroll-behavior:contain}
+  .modal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .icon-btn{
+    appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);
+    width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:1.2rem;line-height:1;
+    display:grid;place-items:center;flex:none;transition:all .15s ease;
+  }
+  .icon-btn:hover{color:var(--ink);border-color:var(--line-strong);background:var(--surface-2)}
+  #m-title{margin:0 0 8px;font-size:1.42rem;line-height:1.34;letter-spacing:-0.035em}
+  .modal-sum{margin:0 0 22px;font-size:.92rem;color:var(--muted)}
+  .sub{margin:0 0 10px;font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-ink)}
+  .block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}
+  .block-head .sub{margin:0}
+  .fields{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .fields li{display:flex;gap:10px;align-items:flex-start;font-size:.87rem;color:var(--muted);background:var(--surface-2);border-radius:11px;padding:9px 12px}
+  .fields code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,'D2Coding',monospace;font-size:.82rem;font-weight:700;
+    color:var(--accent-ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;
+    padding:1px 6px;white-space:nowrap;flex:none;
+  }
+  pre.code{
+    margin:0;padding:16px 18px;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,'D2Coding',monospace;
+    font-size:.84rem;line-height:1.75;white-space:pre-wrap;word-break:break-word;color:var(--ink);
+    max-height:340px;overflow:auto;
+  }
+  pre.code.sample{background:transparent;border-style:dashed;color:var(--muted);max-height:none}
+  .modal-foot{display:flex;gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+  .modal-foot .btn{flex:1}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);
+    background:var(--ink);color:var(--bg);font-size:.87rem;font-weight:650;
+    padding:11px 18px;border-radius:999px;box-shadow:var(--shadow-lg);
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:80;
+    max-width:calc(100% - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:1000px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .hero-art{order:-1}
+    .hero-art img{aspect-ratio:16/9}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tip{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    .wrap{padding:0 18px}
+    .nav{height:60px;gap:10px}
+    .brand-sub{display:none}
+    .brand{font-size:.95rem}
+    .nav-links a{padding:8px 8px;font-size:.84rem}
+    .hero{padding:34px 0 40px}
+    .hero-chip{left:12px;bottom:12px}
+    .grid{grid-template-columns:1fr}
+    .section-head{align-items:flex-start}
+    .search{max-width:none}
+    .foot-grid{grid-template-columns:1fr}
+    .modal-in{padding:20px 18px}
+    pre.code{font-size:.8rem;max-height:260px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#archive">본문으로 바로가기</a>
+
+<header class="site-head" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="장바구니탐정또사 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff8ee" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>
+      </span>
+      <span>
+        장바구니탐정또사
+        <span class="brand-sub">무료 프롬프트 자료실</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#top">홈</a>
+      <a href="#archive">아카이브</a>
+    </nav>
+    <div class="theme-switch" role="group" aria-label="테마 선택">
+      <button type="button" data-theme-set="light" aria-pressed="false" title="라이트 모드">
+        <span class="sr-only">라이트</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+      </button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" title="다크 모드">
+        <span class="sr-only">다크</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2z"/></svg>
+      </button>
+      <button type="button" data-theme-set="system" aria-pressed="true" title="기기 설정 따르기">
+        <span class="sr-only">기기 설정</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4.2" width="18.4" height="12.4" rx="2"/><path d="M8.5 20h7M12 16.6V20"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>무료 배포 · 실전 프롬프트 12개</p>
+        <h1><span class="hl">또사</span> 무료 프롬프트<br>자료실</h1>
+        <p class="lede">분야를 고르고 카드에서 <strong>전체 복사</strong>한 뒤, 대괄호 <strong>[빈칸]</strong>만 내 상황에 맞게 바꿔 보세요. 스레드 글쓰기부터 상품 소개, 체험단 선별, 비서에게 일 맡기기까지 — 그대로 붙여넣으면 바로 쓸 수 있는 문장으로 준비했습니다.</p>
+        <ol class="steps" aria-label="사용법 3단계">
+          <li><span class="num">1</span>복사</li>
+          <li class="arrow" aria-hidden="true">→</li>
+          <li><span class="num">2</span>빈칸 채우기</li>
+          <li class="arrow" aria-hidden="true">→</li>
+          <li><span class="num">3</span>비서에 붙여넣기</li>
+        </ol>
+        <div class="share">
+          <button type="button" class="btn btn-ghost" id="share-threads">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12.3c0 4.6-3.6 7.7-8.4 7.7-4.9 0-8.6-3.4-8.6-8S7.2 4 12.1 4c3.6 0 6.2 1.9 7.1 4.6"/><path d="M8.4 14.6c.5 1 1.7 1.7 3.4 1.7 2 0 3.3-1 3.3-2.3 0-1.4-1.4-2-3.4-2.4-1.7-.4-2.9-1-2.9-2.3 0-1.2 1.2-2.1 2.9-2.1 1.5 0 2.6.6 3.1 1.7"/></svg>
+            Threads 공유
+          </button>
+          <button type="button" class="btn btn-ghost" id="share-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></svg>
+            링크 복사
+          </button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="./assets/hero.jpg" width="1600" height="900" alt="돋보기를 든 점토 인형 탐정이 프롬프트 카드 더미 위에 앉아 있는 일러스트" fetchpriority="high">
+        <span class="hero-chip"><span class="dot" aria-hidden="true"></span>복사해서 바로 쓰는 12개</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="archive" id="archive">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>분야별 프롬프트</h2>
+          <p class="count" id="result-count">전체 12개</p>
+        </div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <label class="sr-only" for="q">프롬프트 검색</label>
+          <input id="q" type="search" autocomplete="off" placeholder="제목이나 필요한 작업을 검색 (예: 훅, 가격 비교)">
+        </div>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="분야 필터">
+        <button type="button" class="chip" data-cat="all" aria-pressed="true">전체<span class="n">12</span></button>
+        <button type="button" class="chip" data-cat="sns" aria-pressed="false">SNS·스레드 운영<span class="n">5</span></button>
+        <button type="button" class="chip" data-cat="commerce" aria-pressed="false">쿠팡파트너스·커머스<span class="n">3</span></button>
+        <button type="button" class="chip" data-cat="event" aria-pressed="false">체험단·이벤트<span class="n">2</span></button>
+        <button type="button" class="chip" data-cat="auto" aria-pressed="false">비서 자동화<span class="n">2</span></button>
+      </div>
+
+      <div class="grid" id="grid" aria-live="polite"></div>
+      <div class="empty" id="empty">
+        <strong>찾는 프롬프트가 없어요</strong>
+        검색어를 줄이거나 다른 분야를 골라 보세요.
+      </div>
+
+      <div class="tip">
+        <div>
+          <h3>이렇게 쓰면 결과가 좋아요</h3>
+          <p>빈칸을 채울 때 구체적인 숫자·상황을 넣을수록 결과가 좋아집니다. "좋은 제품"보다 "3만 원대 무선 이어폰, 출퇴근 1시간 사용"처럼 적어 주세요.</p>
+        </div>
+        <ul>
+          <li>한 번에 한 가지 일만 시키기 (글 다듬기와 이미지 기획을 섞지 않기)</li>
+          <li>마음에 안 드는 부분은 "2번을 더 짧고 담백하게"처럼 지목해서 다시 요청</li>
+          <li>숫자·가격·효능은 AI 결과를 그대로 믿지 말고 원문에서 확인</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>프롬프트 전체 내려받기</h2>
+        <p>12개 프롬프트를 마크다운 파일 하나로 받아 두세요. 메모장이나 노션에 붙여 두고 필요할 때 꺼내 쓰기 좋습니다.</p>
+        <button type="button" class="btn btn-primary" id="download-all">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>
+          프롬프트 전체 내려받기 (.md)
+        </button>
+      </div>
+      <div>
+        <h2>또사 채널</h2>
+        <ul class="foot-links">
+          <li>
+            <a href="https://litt.ly/ddosa_sensei" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></svg>
+              리틀리 · litt.ly/ddosa_sensei
+            </a>
+          </li>
+          <li>
+            <a href="https://www.threads.com/@ddosa_sensei" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12.3c0 4.6-3.6 7.7-8.4 7.7-4.9 0-8.6-3.4-8.6-8S7.2 4 12.1 4c3.6 0 6.2 1.9 7.1 4.6"/><path d="M8.4 14.6c.5 1 1.7 1.7 3.4 1.7 2 0 3.3-1 3.3-2.3 0-1.4-1.4-2-3.4-2.4-1.7-.4-2.9-1-2.9-2.3 0-1.2 1.2-2.1 2.9-2.1 1.5 0 2.6.6 3.1 1.7"/></svg>
+              Threads · @ddosa_sensei
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 장바구니탐정또사 · 무료 배포 자료</span>
+      <span>개인·업무용으로 자유롭게 사용하세요. 재배포는 링크로 부탁드립니다.</span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="m-title">
+  <div class="modal-in">
+    <div class="modal-top">
+      <div class="meta" style="margin:0">
+        <span class="badge" id="m-cat"></span>
+        <span class="badge ghost" id="m-stage"></span>
+      </div>
+      <button type="button" class="icon-btn" id="m-close" aria-label="닫기">×</button>
+    </div>
+    <h2 id="m-title"></h2>
+    <p class="modal-sum" id="m-summary"></p>
+
+    <h3 class="sub">빈칸 채우기</h3>
+    <ul class="fields" id="m-fields"></ul>
+
+    <div class="block-head">
+      <h3 class="sub">프롬프트 전체</h3>
+      <button type="button" class="btn btn-soft btn-sm" id="m-copy">복사</button>
+    </div>
+    <pre class="code" id="m-prompt"></pre>
+
+    <h3 class="sub" style="margin-top:22px">실제 출력 예시</h3>
+    <pre class="code sample" id="m-example"></pre>
+
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary" id="m-copy2">전체 복사</button>
+      <button type="button" class="btn btn-ghost" id="m-close2">닫기</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><div class="wrap" style="padding:20px 0"><p>카드 목록과 복사 기능을 쓰려면 브라우저에서 자바스크립트를 켜 주세요.</p></div></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var CAT = {
+    sns: 'SNS·스레드 운영',
+    commerce: '쿠팡파트너스·커머스',
+    event: '체험단·이벤트',
+    auto: '비서 자동화'
+  };
+
+  var PROMPTS = [
+    {
+      id: 'threads-hook',
+      cat: 'sns',
+      stage: '1단계 · 준비',
+      title: '스크롤을 멈추는 첫 두 문장',
+      summary: '오늘 하려는 이야기 하나로 스레드 첫 글의 훅 5가지를 뽑습니다.',
+      img: 'card-threads-hook.jpg',
+      tags: ['훅', '도입', '첫문장', '카피', '스레드'],
+      fields: [
+        { k: '[오늘 다룰 이야기]', d: '글의 소재. "쿠팡파트너스로 첫 3만 원 번 이야기"처럼 한 줄로.' },
+        { k: '[독자]', d: '누가 읽을지. 예: 30~40대 소상공인, 육아맘, 퇴근 후 부업하는 직장인.' },
+        { k: '[말투]', d: '원하는 목소리. 예: 반말 위주 구어체, 과장 없이 담백하게.' }
+      ],
+      prompt: `너는 스레드에서 글을 쓰는 사람의 카피라이터야. 아래 소재로 첫 글의 「첫 두 문장」을 5가지 버전으로 써 줘.\n\n소재: [오늘 다룰 이야기]\n독자: [독자]\n말투: [말투]\n\n조건\n1. 첫 문장은 20자 안팎으로 끊고, 숫자·장면·반전 중 하나를 넣어 스크롤을 멈추게 한다.\n2. 두 번째 문장은 "왜 지금 이 이야기인지"를 한 줄로 밝힌다.\n3. "대박", "무조건", "인생템" 같은 상투어와 이모지 남발은 쓰지 않는다.\n4. 버전마다 "누구에게 먹힐지"를 한 줄로 덧붙인다.\n5. 마지막에 다섯 중 가장 안전한 한 가지를 추천하고 이유를 두 줄로 적는다.\n\n출력은 번호 목록으로, 첫 문장과 두 번째 문장을 줄바꿈으로 나눠서 보여 줘.`,
+      example: `1.\n팔로워 300명으로 시작해서 3개월 만에 첫 판매가 나왔다.\n광고비는 한 푼도 쓰지 않았다.\n→ 숫자로 증명하는 이야기를 좋아하는 사람\n\n2.\n손님은 늘 같은 질문을 한다. "이거 진짜 싸요?"\n그 질문 하나로 글 다섯 편을 쓸 수 있다.\n→ 현장의 말투를 좋아하는 사람\n\n추천: 2번. 질문으로 시작하면 댓글로 답이 달리기 쉽고, 다음 편으로 이어 붙이기도 좋다.`
+    },
+    {
+      id: 'threads-serial',
+      cat: 'sns',
+      stage: '2단계 · 제작',
+      title: '주제 하나를 5편 연재로 쪼개기',
+      summary: '한 가지 소재를 1편 훅 + 3편 본문 + 1편 마무리 구조로 나눠 대본을 만듭니다.',
+      img: 'card-threads-serial.jpg',
+      tags: ['연재', '시리즈', '타래', '구성', '스레드'],
+      fields: [
+        { k: '[주제]', d: '연재할 큰 주제. 예: "처음 시작하는 쿠팡파트너스".' },
+        { k: '[독자 고민]', d: '독자가 실제로 겪는 문제. 예: "링크 만들어도 아무도 안 눌러요".' },
+        { k: '[내 경험·근거]', d: '글에 힘을 실어 줄 실제 경험이나 확인된 자료.' },
+        { k: '[원하는 행동]', d: '마지막 편에서 바라는 행동. 예: 저장, 댓글 질문, 프로필 링크 방문.' }
+      ],
+      prompt: `너는 스레드 연재 기획자야. 아래 주제를 5편짜리 연재로 설계해 줘.\n\n주제: [주제]\n독자 고민: [독자 고민]\n내 경험·근거: [내 경험·근거]\n원하는 행동: [원하는 행동]\n\n구성\n- 1편: 훅. 350~480자로 길게. 첫 문장에서 결론이나 숫자를 던지고, "이 연재에서 무엇을 얻어 갈 수 있는지"까지 안내한다.\n- 2~4편: 본문. 각 편마다 한 가지 요점만 다루고, 실제 예시나 숫자를 최소 하나 넣는다.\n- 5편: 정리와 행동 유도. 1~4편을 한 줄씩 요약하고 자연스럽게 행동을 권한다.\n\n각 편에 넣을 것\n1) 이 편의 목표 2) 첫 문장 3) 본문 핵심 3줄 4) 마지막 문장 5) 다음 편으로 넘기는 연결 문장\n\n조건\n- 편마다 같은 말을 반복하지 않는다.\n- 확인되지 않은 수치나 사례는 만들지 말고, 비어 있으면 "예시 필요"라고 표시한다.\n- 표로 정리한 뒤, 1편 본문은 완성된 글로 그대로 뽑아 준다.`,
+      example: `1편 · 훅 | 목표: 끝까지 읽게 만들기\n"쿠팡파트너스, 3개월 해 보고 남은 건 3만 원이었다."\n→ 숫자로 시작해 기대를 낮추고, 대신 남은 노하우 4가지를 약속.\n\n2편 · 첫 링크 | 목표: 링크 만드는 법\n3편 · 첫 글 | 목표: 상품 소개 글 구조\n4편 · 첫 정산 | 목표: 실제 정산 확인과 반성\n5편 · 정리 | 목표: 저장 유도\n\n(1편 본문)\n쿠팡파트너스, 3개월 해 보고 남은 건 3만 원이었다.\n...`
+    },
+    {
+      id: 'threads-daily',
+      cat: 'sns',
+      stage: '2단계 · 제작',
+      title: '1인칭 일상글 하루 세 편',
+      summary: '특정되지 않으면서 관심을 끄는 일상글 3편을 말투까지 맞춰 씁니다.',
+      img: 'card-daily-post.jpg',
+      tags: ['일상글', '데일리', '1인칭', '소재', '스레드'],
+      fields: [
+        { k: '[오늘의 장면]', d: '아침에 본 것, 겪은 일, 먹은 것 등 구체적인 장면 하나.' },
+        { k: '[다룰 화제]', d: '사람들이 관심 가질 만한 주제. 예: 요즘 다이어트, 물가, 부업.' },
+        { k: '[말투]', d: '평소 글투. 예: 짧게 끊는 구어체, 속마음 솔직하게.' },
+        { k: '[피해야 할 개인정보]', d: '특정될 수 있는 요소. 예: 동네 이름, 직장, 가족 이름.' }
+      ],
+      prompt: `너는 내 계정에 올릴 일상글을 대신 써 주는 라이터야. 나는 하루 세 번, 아침·점심·저녁에 일상글을 올려.\n\n오늘의 장면: [오늘의 장면]\n다룰 화제: [다룰 화제]\n말투: [말투]\n피해야 할 개인정보: [피해야 할 개인정보]\n\n써 줄 것: 시간대별 일상글 3편 (각 200~400자, 1인칭)\n\n조건\n1. 첫 문장은 짧게 끊고, 장면이나 감정 하나로 시작한다.\n2. 중간에 사람들이 공감할 만한 관찰이나 질문을 하나 넣는다.\n3. 마지막은 질문이나 여운으로 끝내 댓글이 달릴 여지를 남긴다.\n4. 지역명·직장·가족 이름처럼 나를 특정할 수 있는 요소는 넣지 않는다.\n5. 확인되지 않은 통계나 뉴스를 지어내지 않는다. 화제를 언급할 때는 "요즘 그렇다더라" 수준으로 쓴다.\n6. 해시태그는 쓰지 않는다. 이모지는 한 편에 하나까지만.\n\n출력은 [아침] [점심] [저녁]으로 나눠서, 각 편 아래에 "왜 이 글이 먹히는지" 한 줄을 붙여 줘.`,
+      example: `[아침]\n아침에 장바구니를 열었더니 가격이 또 바뀌어 있다.\n같은 물건인데 3천 원이 오르고, 다른 건 내렸다.\n이걸 3년째 보고 있으면 물가가 몸에 먼저 익는다.\n요즘 장보기, 다들 어떻게 하고 계세요?\n→ 가격에 민감한 사람이 바로 댓글을 다는 주제\n\n[점심]\n점심 먹고 10분 산책을 했다.\n별거 아닌데 오후가 다르다.\n...`
+    },
+    {
+      id: 'threads-reply',
+      cat: 'sns',
+      stage: '3단계 · 운영',
+      title: '댓글에 답하는 다섯 가지 톤',
+      summary: '질문·공감·반박·악플까지, 성격에 맞는 답글 문장을 미리 준비합니다.',
+      img: 'card-threads-hook.jpg',
+      tags: ['댓글', '답글', '소통', '응대', '스레드'],
+      fields: [
+        { k: '[원문 글]', d: '내가 올린 글의 요지나 본문.' },
+        { k: '[댓글 내용]', d: '답글을 달 댓글. 여러 개면 줄바꿈으로 구분.' },
+        { k: '[내 입장]', d: '이 주제에서 내가 확실히 말하고 싶은 선.' },
+        { k: '[피하고 싶은 반응]', d: '예: 논쟁 확대, 광고처럼 보이는 답, 과한 친절.' }
+      ],
+      prompt: `너는 내 스레드 계정의 댓글 응대를 돕는 사람이야. 아래 댓글에 달 답글을 준비해 줘.\n\n원문 글: [원문 글]\n댓글: [댓글 내용]\n내 입장: [내 입장]\n피하고 싶은 반응: [피하고 싶은 반응]\n\n먼저 댓글을 질문 / 공감 / 반박 / 광고·홍보 / 악플 중 하나로 분류해 줘.\n그다음 분류에 맞는 답글을 5가지 톤으로 써 줘.\n- 친근한 공감형\n- 정보를 더해 주는형\n- 짧고 유쾌한형\n- 정중하게 선을 긋는형\n- 대화를 자연스럽게 마무리하는형\n\n조건\n1. 답글은 2~3문장, 80자 안쪽으로.\n2. 악플에는 감정적으로 맞서지 말고 사실 한 줄 + 대화 종료로 끝낸다.\n3. 확인되지 않은 정보를 보태지 않는다. 모르면 "확인해 볼게요"로 쓴다.\n4. 상대를 가르치려는 말투("~하셔야죠")는 쓰지 않는다.\n\n마지막에 "이 댓글에는 이 답글" 추천 하나와 이유를 적어 줘.`,
+      example: `분류: 반박\n\n1. 친근한 공감형\n"그렇게 볼 수도 있죠. 저는 실제로 겪은 쪽이라 이렇게 정리했어요."\n\n2. 정보 추가형\n"말씀대로 예전엔 달랐어요. 올해 정산 기준이 바뀌어서 제 글은 그 기준으로 썼습니다."\n\n4. 선 긋기형\n"관점은 존중합니다. 다만 제 경험과 다른 부분이 있어서 제 글은 그대로 두겠습니다."\n\n추천: 2번 — 사실로 답하면서도 감정 소모가 적다.`
+    },
+    {
+      id: 'threads-check',
+      cat: 'sns',
+      stage: '3단계 · 점검',
+      title: '올리기 전 팩트·표현 점검',
+      summary: '광고 표시, 단정적 표현, 확인되지 않은 수치를 올리기 전에 걸러냅니다.',
+      img: 'card-check.jpg',
+      tags: ['팩트체크', '광고표시', '문구점검', '리스크', '검수'],
+      fields: [
+        { k: '[검토할 글]', d: '올리기 전 글 전체.' },
+        { k: '[사실 근거]', d: '내가 확인한 자료나 출처. 없으면 "없음"이라고 적기.' },
+        { k: '[광고 여부]', d: '제휴·협찬·체험단·내 상품 여부.' }
+      ],
+      prompt: `너는 SNS 글을 올리기 전에 검수하는 편집자야. 아래 글을 점검해 줘.\n\n검토할 글: [검토할 글]\n사실 근거: [사실 근거]\n광고 여부: [광고 여부]\n\n점검 항목\n1. 사실 확인이 필요한 주장 — 근거가 없는 문장을 그대로 인용하고, 무엇을 확인해야 하는지 적기\n2. 위험한 표현 — "최고", "100%", "부작용 없음", "치료", "완치", "무조건" 같은 단정·과장 표현 찾기\n3. 광고·제휴 고지 — 고지가 필요한지, 필요하면 첫 부분에 넣을 문구 제안\n4. 특정인·업체를 알아볼 수 있는 표현 — 이름, 상호, 위치, 사진 묘사\n5. 저작권 — 남의 사진·글을 그대로 쓴 부분\n\n출력 형식\n표로 [문제가 된 문장 | 문제 유형 | 고칠 문장]을 정리하고, 마지막에 수정 반영한 최종본을 그대로 써 줘.\n\n조건: 문제가 없다고 판단한 항목도 "이상 없음"으로 남겨서 빠뜨리지 않게 해 줘.`,
+      example: `| 문제 문장 | 유형 | 고칠 문장 |\n| "이 제품은 100% 재구매합니다" | 과장·단정 | "저는 두 번 재구매했습니다" |\n| "써 보니 피부 트러블이 사라졌어요" | 효능 단정 | "제 기준으로는 사용감이 편했습니다" |\n| (첫 줄 없음) | 광고 고지 누락 | "이 글에는 제휴 활동으로 수수료가 지급될 수 있습니다." |\n\n이상 없음: 특정 업체 언급, 사진 저작권`
+    },
+    {
+      id: 'commerce-intro',
+      cat: 'commerce',
+      stage: '2단계 · 제작',
+      title: '대가 고지 넣은 상품 소개 글',
+      summary: '쿠팡파트너스 고지 문구를 첫머리에 두고, 스레드용 소개 글을 씁니다.',
+      img: 'card-commerce.jpg',
+      tags: ['쿠팡파트너스', '제휴', '고지', '상품소개', '커머스'],
+      fields: [
+        { k: '[제품명]', d: '정확한 상품명. 모델명까지.' },
+        { k: '[가격]', d: '확인한 가격과 확인 날짜. 예: 29,900원 (11/30 확인).' },
+        { k: '[내가 써 본 점]', d: '직접 써 보고 느낀 점 2~3가지.' },
+        { k: '[아쉬운 점]', d: '솔직하게 한 가지. 없으면 "아직 없음".' },
+        { k: '[추천 대상]', d: '어떤 사람에게 맞는지.' }
+      ],
+      prompt: `너는 제휴 마케팅 글을 쓰는 카피라이터야. 아래 제품을 스레드용 소개 글로 써 줘.\n\n제품명: [제품명]\n가격: [가격]\n내가 써 본 점: [내가 써 본 점]\n아쉬운 점: [아쉬운 점]\n추천 대상: [추천 대상]\n\n구성 (총 250~380자)\n1) 첫 줄에 고지 문구: "이 글은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."\n2) 한 문장 요약 — 누구에게 어떤 점이 좋은지\n3) 장점 3개를 짧은 문장으로\n4) 아쉬운 점 1개 — 숨기지 않고 담백하게\n5) 추천 대상 한 줄\n6) 링크를 권하는 문장은 마지막에 한 번만\n\n금지\n- "최저가", "무조건", "후회 없음", "부작용 없음" 같은 단정 표현\n- 실제로 확인하지 않은 수치·순위·판매량\n- 가격은 변동될 수 있으니 "확인 시점 기준"이라는 말을 넣는다.\n\n마지막에 20자 안쪽 제목 후보 3개를 붙여 줘.`,
+      example: `이 글은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n출퇴근 1시간, 가방 무게를 줄이고 싶은 사람에게 맞는 이어폰입니다.\n\n· 케이스가 작아 주머니에 들어갑니다\n· 통화 품질이 실내에서 안정적입니다\n· 한 번 충전으로 하루는 갑니다\n\n아쉬운 점은 노이즈 캔슬링이 아주 강하진 않다는 것. 지하철에서는 볼륨을 조금 올려야 합니다.\n\n가격은 29,900원(11/30 확인 기준)이고 변동될 수 있습니다.\n\n제목 후보: ① 가방 가벼워지는 이어폰 ② 3만 원대 출퇴근 이어폰 ③ 한 번 충전으로 하루`
+    },
+    {
+      id: 'commerce-price',
+      cat: 'commerce',
+      stage: '1단계 · 조사',
+      title: '세 곳 가격 비교 표 만들기',
+      summary: '같은 상품의 판매처별 실결제가·배송·쿠폰을 한 표로 정리합니다.',
+      img: 'card-price.jpg',
+      tags: ['가격비교', '최저가', '쿠폰', '배송', '조사'],
+      fields: [
+        { k: '[제품명·모델명]', d: '용량·색상까지 정확히. 예: 무선 청소기 A100 화이트.' },
+        { k: '[비교할 판매처]', d: '예: 쿠팡, 네이버, 11번가, 공식몰.' },
+        { k: '[기준일]', d: '가격을 확인한 날짜와 시간.' }
+      ],
+      prompt: `너는 가격 조사원이야. 아래 상품을 판매처별로 비교하는 표를 만들어 줘.\n\n제품: [제품명·모델명]\n판매처: [비교할 판매처]\n기준일: [기준일]\n\n표 항목\n판매처 | 표시가 | 즉시 할인 | 쿠폰·카드 추가 할인 | 배송비 | 실결제가 | 배송 예정 | 재고 | 비고\n\n규칙\n1. 실결제가는 계산식을 함께 적는다. 예: 39,000 - 3,000(쿠폰) + 0(배송) = 36,000원\n2. 확인하지 못한 칸은 "확인 불가"로 둔다. 추측해서 채우지 않는다.\n3. 판매처마다 확인한 시각을 비고에 남긴다.\n4. 중고·리퍼·해외직구는 따로 표시한다.\n5. 가격은 자주 바뀌므로 마지막에 "확인 시점 기준" 문구를 넣는다.\n\n마지막에 3줄 요약: 가장 싼 곳 / 조건이 붙은 곳 / 지금 사지 말아야 할 이유가 있으면 한 줄.`,
+      example: `| 판매처 | 표시가 | 쿠폰 | 배송비 | 실결제가 | 재고 |\n| A몰 | 39,000 | -3,000 | 0 | 36,000 | 있음 |\n| B몰 | 37,500 | 없음 | 3,000 | 40,500 | 있음 |\n| C몰 | 35,000 | -0 | 2,500 | 37,500 | 품절 |\n\n요약\n· 가장 싼 곳: A몰 36,000원 (11/30 14:20 확인)\n· C몰은 표시가가 가장 낮지만 품절\n· B몰은 쿠폰이 없어 실결제가가 가장 높음`
+    },
+    {
+      id: 'commerce-detail',
+      cat: 'commerce',
+      stage: '2단계 · 제작',
+      title: '상세페이지 카피 세 가지 안',
+      summary: '같은 제품을 문제제기형·비교형·후기형, 세 가지 카피로 뽑습니다.',
+      img: 'card-commerce.jpg',
+      tags: ['상세페이지', '카피', '판매문구', '스토어', '커머스'],
+      fields: [
+        { k: '[제품명]', d: '판매하는 상품.' },
+        { k: '[핵심 기능 3]', d: '확인된 기능만. 예: 3단 접이, 1.2kg, 생활방수.' },
+        { k: '[고객의 불편]', d: '이 제품을 사기 전 겪는 문제.' },
+        { k: '[사용 장면]', d: '어디서 어떻게 쓰는지. 예: 좁은 원룸, 차 트렁크.' }
+      ],
+      prompt: `너는 온라인 스토어의 상세페이지 카피라이터야. 아래 제품으로 서로 다른 각도의 카피 3안을 써 줘.\n\n제품명: [제품명]\n핵심 기능 3: [핵심 기능 3]\n고객의 불편: [고객의 불편]\n사용 장면: [사용 장면]\n\n각 안의 구성\n- 헤드라인 1개 (20자 안쪽)\n- 서브 문장 1개 (한 줄)\n- 본문 4줄 (불편 → 해결 → 근거 → 사용 장면 순서)\n- 구매 버튼 문구 3개\n\n3가지 각도\nA. 문제제기형 — 고객의 불편에서 시작\nB. 비교형 — 기존 방식과 무엇이 다른지\nC. 후기형 — 써 본 사람의 말투로\n\n조건\n- 성능·효능은 주어진 기능 안에서만 말한다. 인증·수상·판매량은 확인된 것만\n- "국내 1위", "완벽", "영구적" 같은 표현 금지\n- 과장 대신 구체적인 숫자와 장면으로 설득\n\n마지막에 세 안 중 어떤 채널(스레드·스마트스토어·상세페이지 상단)에 맞는지 추천해 줘.`,
+      example: `A. 문제제기형\n헤드라인: "접어도 안 접히던 그 의자, 이번엔 다릅니다"\n서브: 원룸 3평에서도 펼 수 있는 폴딩 체어\n본문:\n· 좁은 방에서 의자 하나 때문에 동선이 막힙니다.\n· 3단으로 접히면 세워 둘 자리만 있으면 됩니다.\n· 접었을 때 두께 9cm, 무게 1.2kg입니다.\n· 책상 옆, 차 트렁크, 캠핑 테이블 옆에서 씁니다.\n버튼: "옵션 보기" / "실사용 후기 보기" / "장바구니 담기"`
+    },
+    {
+      id: 'event-screening',
+      cat: 'event',
+      stage: '1단계 · 조사',
+      title: '체험단 공고 적합도 판별',
+      summary: '공고 조건과 내 채널을 대조해 응모할 만한 것만 남깁니다.',
+      img: 'card-event.jpg',
+      tags: ['체험단', '공고', '응모', '선별', '조건'],
+      fields: [
+        { k: '[공고 요약]', d: '공고문에서 긁어온 조건 전부. 제공 내역, 요구 사항, 마감.' },
+        { k: '[내 채널·팔로워]', d: '블로그·인스타·스레드 팔로워 수와 최근 활동.' },
+        { k: '[가능한 일정]', d: '방문·촬영·원고 마감이 가능한 날짜.' },
+        { k: '[원하는 카테고리]', d: '예: 뷰티, 생활용품, 식당.' }
+      ],
+      prompt: `너는 체험단 응모를 대신 검토하는 사람이야. 아래 공고들을 내 조건과 대조해서 표로 정리해 줘.\n\n공고 요약: [공고 요약]\n내 채널·팔로워: [내 채널·팔로워]\n가능한 일정: [가능한 일정]\n원하는 카테고리: [원하는 카테고리]\n\n표 항목\n공고명 | 마감 | 제공 내역 | 요구 사항(원고 수·채널·팔로워·지역·방문 여부) | 내가 부담할 비용 | 적합도(상·중·하) | 이유\n\n규칙\n1. 마감이 7일 이내면 "마감 임박"으로 표시한다.\n2. 배송비·방문비·구매 후 환급처럼 돈이 나가는 조건은 반드시 "내가 부담할 비용"에 적는다.\n3. 적합도가 '하'인 공고는 이유를 구체적으로 쓴다. (예: 팔로워 기준 미달, 방문 필수인데 일정 불가)\n4. 내가 확인할 수 없는 조건은 "공고문 확인 필요"로 남긴다.\n\n마지막에 응모 우선순위 3개와, 각 응모에 필요한 준비물(사진, 링크, 문구)을 적어 줘.`,
+      example: `| 공고명 | 마감 | 제공 | 요구 | 비용 | 적합도 | 이유 |\n| 뷰티 A | 12/02 마감 임박 | 세럼 3종 | 블로그 1 + 인스타 1 | 배송비 없음 | 상 | 원고 2건, 방문 없음 |\n| 식당 B | 12/10 | 2인 식사 | 방문 필수 + 릴스 | 교통비 | 하 | 주말 방문 불가 |\n| 생활 C | 12/15 | 청소기 | 팔로워 3천 이상 | 없음 | 중 | 팔로워 기준 근접 |\n\n우선순위: ①뷰티 A ②생활 C ③식당 B(일정 조정 시)\n준비물: 프로필 링크, 최근 원고 2건 캡처, 제품 사진 3장`
+    },
+    {
+      id: 'event-giveaway',
+      cat: 'event',
+      stage: '2단계 · 제작',
+      title: '기프티콘 이벤트 응모 문구',
+      summary: '팔로우·리포스트·댓글 조건에 맞는 짧은 응모 댓글을 만듭니다.',
+      img: 'card-event.jpg',
+      tags: ['기프티콘', '이벤트', '응모', '댓글', '경품'],
+      fields: [
+        { k: '[이벤트 내용]', d: '경품, 인원, 발표일.' },
+        { k: '[요구 조건]', d: '팔로우, 좋아요, 리포스트, 댓글, 해시태그 등.' },
+        { k: '[응모 대상]', d: '누구를 위한 이벤트인지. 예: 신제품을 처음 써 보는 사람.' },
+        { k: '[내 톤]', d: '예: 짧고 담백하게, 살짝 웃기게.' }
+      ],
+      prompt: `너는 SNS 이벤트 응모 댓글을 써 주는 도우미야. 아래 이벤트에 달 댓글을 5가지로 만들어 줘.\n\n이벤트 내용: [이벤트 내용]\n요구 조건: [요구 조건]\n응모 대상: [응모 대상]\n내 톤: [내 톤]\n\n조건\n1. 댓글은 20~40자, 한두 문장.\n2. 요구 조건(팔로우·리포스트 등)을 자연스럽게 한 번만 언급한다.\n3. "당첨되게 해 주세요"만 반복하는 스팸 문구는 쓰지 않는다.\n4. 이모지는 한 개까지.\n5. 경품을 실제로 써 볼 상황을 한 줄 넣어 구체적으로 쓴다.\n6. 팔로우를 요구하지 않았다면 팔로우 얘기를 넣지 않는다.\n\n각 댓글 아래에 "이 문구의 의도"를 한 줄로 붙이고, 마지막에 리포스트용 한 줄(선택)도 만들어 줘.`,
+      example: `1. "출근길에 딱 쓸 이어폰이라 응모해 봅니다. 리포스트도 했어요!"\n→ 사용 장면을 넣어 성의 있어 보임\n\n2. "이번 주가 유독 길었는데 기프티콘 보니 힘이 나네요. 참여합니다."\n→ 공감형, 짧고 자연스러움\n\n3. "선물할 사람이 딱 떠올라서 왔어요. 좋아요와 리포스트 완료!"\n→ 경품 활용 목적이 분명함\n\n리포스트: "출근길 이어폰 이벤트, 마감 전에 응모하세요."`
+    },
+    {
+      id: 'assistant-weekly',
+      cat: 'auto',
+      stage: '3단계 · 운영',
+      title: '주간 일정을 비서에게 맡기는 지시문',
+      summary: '이번 주 할 일을 정리하고, 캘린더·알림까지 부탁하는 문장입니다.',
+      img: 'card-automation.jpg',
+      tags: ['비서', '일정', '캘린더', '자동화', '주간'],
+      fields: [
+        { k: '[이번 주 목표]', d: '가장 중요한 2~3가지. 예: 신제품 사진 촬영, 블로그 2건.' },
+        { k: '[고정 일정]', d: '이동·약속처럼 옮길 수 없는 일정과 시간.' },
+        { k: '[마감]', d: '날짜가 정해진 일. 예: 금요일 18시 원고 제출.' },
+        { k: '[건드리면 안 되는 일정]', d: '가족 일정, 병원, 개인 시간 등.' }
+      ],
+      prompt: `너는 내 일정을 관리하는 비서야. 이번 주 계획을 세워 줘.\n\n이번 주 목표: [이번 주 목표]\n고정 일정: [고정 일정]\n마감: [마감]\n건드리면 안 되는 일정: [건드리면 안 되는 일정]\n\n해 줘야 할 일\n1. 내 캘린더와 할 일 목록을 읽고, 이번 주에 실제로 처리 가능한 양인지 판단한다.\n2. 요일별로 나눠서 [오전 / 오후 / 저녁] 세 줄로 정리한다.\n3. 마감이 있는 일은 최소 하루 전에 끝나는 일정으로 배치한다.\n4. 하루에 몰아넣지 말고, 집중 작업과 이동·행정 업무를 번갈아 배치한다.\n\n지켜야 할 선\n- 일정 추가·수정·삭제, 메시지 발송은 내 승인을 받은 뒤에만 한다. 이번에는 "제안"까지만 한다.\n- 확실하지 않은 일정은 옮기지 말고 "확인 필요"로 표시한다.\n- 건드리면 안 되는 일정 옆에는 아무것도 배치하지 않는다.\n\n마지막에 이번 주에 못 하면 안 되는 일 3개와, 미리 비워 둘 시간을 적어 줘.`,
+      example: `이번 주에 못 하면 안 되는 일\n1. 수요일 18시 원고 제출 → 화요일 오전에 초안 완료\n2. 목요일 촬영 → 수요일 저녁 장비 점검\n3. 금요일 정산 확인 → 목요일 오후 30분\n\n비워 둘 시간\n· 화요일 14~16시: 집중 작업 (연락 차단)\n· 목요일 09~10시: 이동 시간\n\n확인 필요: 토요일 가족 일정 시간이 비어 있음`
+    },
+    {
+      id: 'assistant-monitor',
+      cat: 'auto',
+      stage: '3단계 · 운영',
+      title: '가격·재고 모니터링 지시문',
+      summary: '정한 상품의 가격·재고·쿠폰 변화를 주기적으로 확인하게 만듭니다.',
+      img: 'card-price.jpg',
+      tags: ['모니터링', '가격알림', '재고', '자동화', '알림'],
+      fields: [
+        { k: '[상품명·링크]', d: '확인할 상품과 주소. 여러 개면 줄바꿈.' },
+        { k: '[목표 가격]', d: '이 가격 이하일 때 알려 달라는 기준.' },
+        { k: '[확인 주기]', d: '예: 하루 두 번(오전 9시, 밤 9시).' },
+        { k: '[알림 방법]', d: '예: 앱 알림, 메시지 한 줄 보고.' }
+      ],
+      prompt: `너는 내 쇼핑 목록을 지켜보는 비서야. 아래 상품들을 정해진 주기로 확인해 줘.\n\n상품명·링크: [상품명·링크]\n목표 가격: [목표 가격]\n확인 주기: [확인 주기]\n알림 방법: [알림 방법]\n\n알려 줄 조건 (하나라도 해당하면 알림)\n1. 목표 가격 이하로 내려갔을 때\n2. 품절이었다가 재고가 돌아왔을 때\n3. 새 쿠폰이나 카드 할인이 생겨 실결제가가 내려갔을 때\n4. 가격이 갑자기 10% 이상 올랐을 때 (사야 할지 판단하도록)\n\n기록 형식\n날짜·시간 | 상품 | 표시가 | 쿠폰·할인 | 실결제가 | 재고 | 변동\n\n지켜야 할 선\n- 확인만 한다. 장바구니 담기, 주문, 결제는 절대 자동으로 하지 않는다.\n- 로그인·결제 화면이 나오면 멈추고 나에게 알린다.\n- 페이지가 막히거나 가격을 못 읽으면 "확인 불가"로 남기고, 추측값을 적지 않는다.\n\n조건이 맞지 않는 날은 "변동 없음" 한 줄만 보고해 줘.`,
+      example: `11/30 21:00 | 무선 청소기 A100 | 39,000 | 쿠폰 3,000 | 36,000 | 있음 | 신규 쿠폰\n11/30 21:00 | 폴딩 체어 | 24,900 | 없음 | 24,900 + 3,000배송 | 있음 | 변동 없음\n\n알림: A100이 목표가(37,000원) 이하로 내려왔습니다. 쿠폰은 오늘 24시까지입니다.`
+    }
+  ];
+
+  var state = { cat: 'all', q: '' };
+  var grid = document.getElementById('grid');
+  var empty = document.getElementById('empty');
+  var countEl = document.getElementById('result-count');
+  var searchInput = document.getElementById('q');
+  var filters = document.getElementById('filters');
+  var modal = document.getElementById('modal');
+  var toastEl = document.getElementById('toast');
+  var current = null;
+  var toastTimer = null;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function match(p) {
+    if (state.cat !== 'all' && p.cat !== state.cat) return false;
+    if (!state.q) return true;
+    var q = state.q.toLowerCase();
+    var hay = (p.title + ' ' + p.summary + ' ' + CAT[p.cat] + ' ' + p.tags.join(' ') + ' ' + p.prompt).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+
+  function cardHTML(p, i) {
+    return '' +
+      '<article class="card" data-id="' + p.id + '" tabindex="-1">' +
+        '<figure class="card-thumb"><img src="./assets/' + p.img + '" alt="" loading="lazy" width="1000" height="563"></figure>' +
+        '<div class="card-body">' +
+          '<div class="meta"><span class="badge">' + esc(CAT[p.cat]) + '</span><span class="badge ghost">' + esc(p.stage) + '</span></div>' +
+          '<h3>' + esc(p.title) + '</h3>' +
+          '<p class="card-sum">' + esc(p.summary) + '</p>' +
+          '<div class="card-actions">' +
+            '<button type="button" class="btn btn-soft" data-copy="' + p.id + '">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M6.5 15H5.4A1.4 1.4 0 0 1 4 13.6V5.4A1.4 1.4 0 0 1 5.4 4h8.2A1.4 1.4 0 0 1 15 5.4V6.5"/></svg>' +
+              '전체 복사</button>' +
+            '<button type="button" class="btn btn-ghost" data-open="' + p.id + '">상세 보기</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function render() {
+    var list = PROMPTS.filter(match);
+    grid.innerHTML = list.map(cardHTML).join('');
+    empty.style.display = list.length ? 'none' : 'block';
+    if (state.cat === 'all' && !state.q) {
+      countEl.textContent = '전체 ' + PROMPTS.length + '개';
+    } else {
+      countEl.textContent = '전체 ' + PROMPTS.length + '개 중 ' + list.length + '개 표시';
+    }
+  }
+
+  function findPrompt(id) {
+    for (var i = 0; i < PROMPTS.length; i++) if (PROMPTS[i].id === id) return PROMPTS[i];
+    return null;
+  }
+
+  /* ---- copy ---- */
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  function flash(btn) {
+    if (!btn) return;
+    var old = btn.innerHTML;
+    btn.innerHTML = '복사됐어요';
+    btn.disabled = true;
+    setTimeout(function () { btn.innerHTML = old; btn.disabled = false; }, 1400);
+  }
+
+  function fallbackCopy(text, btn, label) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) {
+      flash(btn);
+      showToast(label);
+    } else {
+      showToast('복사가 막혔어요. 프롬프트를 길게 눌러 직접 복사해 주세요.');
+    }
+  }
+
+  function copyText(text, btn, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        flash(btn);
+        showToast(label);
+      }, function () {
+        fallbackCopy(text, btn, label);
+      });
+    } else {
+      fallbackCopy(text, btn, label);
+    }
+  }
+
+  /* ---- modal ---- */
+  function openModal(id) {
+    var p = findPrompt(id);
+    if (!p) return;
+    current = p;
+    document.getElementById('m-cat').textContent = CAT[p.cat];
+    document.getElementById('m-stage').textContent = p.stage;
+    document.getElementById('m-title').textContent = p.title;
+    document.getElementById('m-summary').textContent = p.summary;
+    document.getElementById('m-fields').innerHTML = p.fields.map(function (f) {
+      return '<li><code>' + esc(f.k) + '</code><span>' + esc(f.d) + '</span></li>';
+    }).join('');
+    document.getElementById('m-prompt').textContent = p.prompt;
+    document.getElementById('m-example').textContent = p.example;
+    if (typeof modal.showModal === 'function') {
+      modal.showModal();
+    } else {
+      modal.setAttribute('open', '');
+    }
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('.modal-in').scrollTop = 0;
+  }
+
+  function closeModal() {
+    if (typeof modal.close === 'function' && modal.open) {
+      modal.close();
+    } else {
+      modal.removeAttribute('open');
+    }
+    document.body.style.overflow = '';
+  }
+
+  /* ---- markdown ---- */
+  function buildMarkdown() {
+    var out = [];
+    out.push('# 또사 무료 프롬프트 자료실');
+    out.push('');
+    out.push('장바구니탐정또사(@ddosa_sensei)가 무료로 배포하는 실전 프롬프트 모음입니다.');
+    out.push('');
+    out.push('사용법: 프롬프트를 복사한 뒤 대괄호 [빈칸]만 내 상황에 맞게 바꿔 AI 비서에게 붙여넣으세요.');
+    out.push('');
+    out.push('채널: https://litt.ly/ddosa_sensei · https://www.threads.com/@ddosa_sensei');
+    out.push('');
+    out.push('---');
+    out.push('');
+    var order = ['sns', 'commerce', 'event', 'auto'];
+    order.forEach(function (cat) {
+      var items = PROMPTS.filter(function (p) { return p.cat === cat; });
+      if (!items.length) return;
+      out.push('## ' + CAT[cat]);
+      out.push('');
+      items.forEach(function (p, i) {
+        out.push('### ' + (i + 1) + '. ' + p.title + ' (' + p.stage + ')');
+        out.push('');
+        out.push('> ' + p.summary);
+        out.push('');
+        out.push('**빈칸 채우기**');
+        out.push('');
+        p.fields.forEach(function (f) { out.push('- `' + f.k + '` — ' + f.d); });
+        out.push('');
+        out.push('**프롬프트**');
+        out.push('');
+        out.push('```text');
+        out.push(p.prompt);
+        out.push('```');
+        out.push('');
+        out.push('**출력 예시**');
+        out.push('');
+        out.push('```text');
+        out.push(p.example);
+        out.push('```');
+        out.push('');
+      });
+    });
+    out.push('---');
+    out.push('');
+    out.push('© 2026 장바구니탐정또사 · 개인·업무용으로 자유롭게 사용하세요. 재배포는 링크로 부탁드립니다.');
+    return out.join('\n');
+  }
+
+  function downloadAll() {
+    var blob = new Blob([buildMarkdown()], { type: 'text/markdown;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '또사-무료-프롬프트-자료실.md';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    showToast('프롬프트 12개를 .md 파일로 내려받았어요.');
+  }
+
+  /* ---- events ---- */
+  filters.addEventListener('click', function (e) {
+    var btn = e.target.closest('.chip');
+    if (!btn) return;
+    var cat = btn.getAttribute('data-cat');
+    state.cat = cat;
+    var chips = filters.querySelectorAll('.chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', chips[i] === btn ? 'true' : 'false');
+    }
+    render();
+  });
+
+  searchInput.addEventListener('input', function () {
+    state.q = searchInput.value.trim();
+    render();
+  });
+
+  grid.addEventListener('click', function (e) {
+    var copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      var cp = findPrompt(copyBtn.getAttribute('data-copy'));
+      if (cp) copyText(cp.prompt, copyBtn, '프롬프트를 복사했어요. 빈칸만 채워 붙여넣으세요.');
+      return;
+    }
+    var openBtn = e.target.closest('[data-open]');
+    if (openBtn) {
+      openModal(openBtn.getAttribute('data-open'));
+      return;
+    }
+    var card = e.target.closest('.card');
+    if (card) openModal(card.getAttribute('data-id'));
+  });
+
+  grid.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest('.card');
+    if (card && e.target === card) {
+      e.preventDefault();
+      openModal(card.getAttribute('data-id'));
+    }
+  });
+
+  document.getElementById('m-close').addEventListener('click', closeModal);
+  document.getElementById('m-close2').addEventListener('click', closeModal);
+  document.getElementById('m-copy').addEventListener('click', function () {
+    if (current) copyText(current.prompt, this, '프롬프트를 복사했어요.');
+  });
+  document.getElementById('m-copy2').addEventListener('click', function () {
+    if (current) copyText(current.prompt, this, '프롬프트를 복사했어요.');
+  });
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) closeModal();
+  });
+  modal.addEventListener('close', function () {
+    document.body.style.overflow = '';
+  });
+
+  document.getElementById('download-all').addEventListener('click', downloadAll);
+
+  document.getElementById('share-link').addEventListener('click', function () {
+    copyText(window.location.href, this, '자료실 주소를 복사했어요.');
+  });
+
+  document.getElementById('share-threads').addEventListener('click', function () {
+    var text = '또사 무료 프롬프트 자료실 — 복사해서 바로 쓰는 프롬프트 12개\n' + window.location.href;
+    var url = 'https://www.threads.com/intent/post?text=' + encodeURIComponent(text);
+    window.open(url, '_blank', 'noopener');
+  });
+
+  /* ---- theme ---- */
+  var root = document.documentElement;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  var pref = 'system';
+  try {
+    var saved = localStorage.getItem('ddosa-theme');
+    if (saved === 'light' || saved === 'dark' || saved === 'system') pref = saved;
+  } catch (e) {}
+
+  function resolved() {
+    return pref === 'system' ? (mq.matches ? 'dark' : 'light') : pref;
+  }
+
+  function applyTheme() {
+    var mode = resolved();
+    root.setAttribute('data-theme', mode);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', mode === 'dark' ? '#191512' : '#faf5ec');
+    var btns = document.querySelectorAll('[data-theme-set]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-theme-set') === pref ? 'true' : 'false');
+    }
+  }
+
+  document.querySelectorAll('[data-theme-set]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      pref = btn.getAttribute('data-theme-set');
+      try { localStorage.setItem('ddosa-theme', pref); } catch (e) {}
+      applyTheme();
+    });
+  });
+
+  if (mq.addEventListener) {
+    mq.addEventListener('change', function () { if (pref === 'system') applyTheme(); });
+  } else if (mq.addListener) {
+    mq.addListener(function () { if (pref === 'system') applyTheme(); });
+  }
+
+  applyTheme();
+  render();
+})();
+</script>
+</body>
+</html>
