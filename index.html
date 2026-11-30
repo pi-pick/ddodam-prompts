@@ -154,7 +154,7 @@
   .btn-sm{padding:6px 11px;font-size:.8rem;border-radius:9px}
   .hero-art{position:relative}
   .hero-art img{
-    width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;
+    width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:24px;
     border:1px solid var(--line);box-shadow:var(--shadow-lg);
   }
   .hero-chip{
@@ -244,7 +244,8 @@
     overflow:hidden;
   }
   dialog#modal::backdrop{background:rgba(30,22,15,.55);backdrop-filter:blur(3px)}
-  .modal-in{padding:26px 28px 24px;max-height:88vh;overflow:auto;overscroll-behavior:contain}
+  .modal-in{display:flex;flex-direction:column;max-height:88vh;padding:0}
+  .modal-body{padding:26px 28px 10px;overflow:auto;overscroll-behavior:contain;flex:1 1 auto;min-height:0}
   .modal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
   .icon-btn{
     appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);
@@ -271,7 +272,7 @@
     max-height:340px;overflow:auto;
   }
   pre.code.sample{background:transparent;border-style:dashed;color:var(--muted);max-height:none}
-  .modal-foot{display:flex;gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+  .modal-foot{display:flex;gap:10px;padding:14px 28px 18px;border-top:1px solid var(--line);background:var(--surface);flex:0 0 auto}
   .modal-foot .btn{flex:1}
 
   /* ---------- toast ---------- */
@@ -303,7 +304,8 @@
     .section-head{align-items:flex-start}
     .search{max-width:none}
     .foot-grid{grid-template-columns:1fr}
-    .modal-in{padding:20px 18px}
+    .modal-body{padding:20px 18px 8px}
+    .modal-foot{padding:12px 18px 16px}
     pre.code{font-size:.8rem;max-height:260px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -459,28 +461,29 @@
 
 <dialog id="modal" aria-labelledby="m-title">
   <div class="modal-in">
-    <div class="modal-top">
-      <div class="meta" style="margin:0">
-        <span class="badge" id="m-cat"></span>
-        <span class="badge ghost" id="m-stage"></span>
+    <div class="modal-body">
+      <div class="modal-top">
+        <div class="meta" style="margin:0">
+          <span class="badge" id="m-cat"></span>
+          <span class="badge ghost" id="m-stage"></span>
+        </div>
+        <button type="button" class="icon-btn" id="m-close" aria-label="닫기">×</button>
       </div>
-      <button type="button" class="icon-btn" id="m-close" aria-label="닫기">×</button>
+      <h2 id="m-title"></h2>
+      <p class="modal-sum" id="m-summary"></p>
+
+      <h3 class="sub">빈칸 채우기</h3>
+      <ul class="fields" id="m-fields"></ul>
+
+      <div class="block-head">
+        <h3 class="sub">프롬프트 전체</h3>
+        <button type="button" class="btn btn-soft btn-sm" id="m-copy">복사</button>
+      </div>
+      <pre class="code" id="m-prompt"></pre>
+
+      <h3 class="sub" style="margin-top:22px">실제 출력 예시</h3>
+      <pre class="code sample" id="m-example"></pre>
     </div>
-    <h2 id="m-title"></h2>
-    <p class="modal-sum" id="m-summary"></p>
-
-    <h3 class="sub">빈칸 채우기</h3>
-    <ul class="fields" id="m-fields"></ul>
-
-    <div class="block-head">
-      <h3 class="sub">프롬프트 전체</h3>
-      <button type="button" class="btn btn-soft btn-sm" id="m-copy">복사</button>
-    </div>
-    <pre class="code" id="m-prompt"></pre>
-
-    <h3 class="sub" style="margin-top:22px">실제 출력 예시</h3>
-    <pre class="code sample" id="m-example"></pre>
-
     <div class="modal-foot">
       <button type="button" class="btn btn-primary" id="m-copy2">전체 복사</button>
       <button type="button" class="btn btn-ghost" id="m-close2">닫기</button>
@@ -727,7 +730,7 @@
     if (state.cat !== 'all' && p.cat !== state.cat) return false;
     if (!state.q) return true;
     var q = state.q.toLowerCase();
-    var hay = (p.title + ' ' + p.summary + ' ' + CAT[p.cat] + ' ' + p.tags.join(' ') + ' ' + p.prompt).toLowerCase();
+    var hay = (p.title + ' ' + p.summary + ' ' + CAT[p.cat] + ' ' + p.tags.join(' ')).toLowerCase();
     return hay.indexOf(q) !== -1;
   }
 
@@ -834,7 +837,8 @@
       modal.setAttribute('open', '');
     }
     document.body.style.overflow = 'hidden';
-    modal.querySelector('.modal-in').scrollTop = 0;
+    var body = modal.querySelector('.modal-body');
+    if (body) body.scrollTop = 0;
   }
 
   function closeModal() {
