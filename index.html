@@ -61,6 +61,7 @@
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
     line-height:1.65;
     letter-spacing:-0.005em;
+    word-break:keep-all;
     -webkit-font-smoothing:antialiased;
   }
   img{max-width:100%;display:block}
@@ -307,6 +308,14 @@
     .modal-body{padding:20px 18px 8px}
     .modal-foot{padding:12px 18px 16px}
     pre.code{font-size:.8rem;max-height:260px}
+  }
+  @media (max-width:520px){
+    .nav-links a[href="#top"]{display:none}
+    .theme-switch{margin-left:4px}
+    .theme-switch button{width:30px}
+    .brand{font-size:.9rem}
+    .hero-chip{font-size:.74rem;padding:6px 11px}
+    .modal-foot .btn{font-size:.84rem;padding:9px 10px}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
